@@ -1,0 +1,47 @@
+{
+  "dataset": "movielens",
+  "source": "https://files.grouplens.org/datasets/movielens/ml-10m.zip",
+  "dual_tagged_titles_excluded": 1081,
+  "raw_sha256": {
+    "cdr-ml-10m.zip": "813c411ccb6122564edfe752e7f80c4dcc5aa25fa94c93622f6877a7ba252862"
+  },
+  "positive_rating_min": 4,
+  "duplicate": "earliest positive",
+  "user_hash_sample_percent": 100,
+  "user_cap": 5000,
+  "cap_seed": 71,
+  "cutoffs_utc_seconds": [
+    1140054472,
+    1186184147
+  ],
+  "retained_users": 4434,
+  "train_overlap": 4290,
+  "eligible_before_audit_reservation": 952,
+  "domains": {
+    "comedy": {
+      "users": 4314,
+      "items": 2266,
+      "train_users": 4314,
+      "train_items": 1944,
+      "train_raw": 130419,
+      "train": 130419,
+      "validation_raw": 10525,
+      "validation": 7953,
+      "test_raw": 9417,
+      "test": 5224
+    },
+    "drama": {
+      "users": 4410,
+      "items": 3721,
+      "train_users": 4410,
+      "train_items": 2999,
+      "train_raw": 202370,
+      "train": 202370,
+      "validation_raw": 24057,
+      "validation": 17517,
+      "test_raw": 21340,
+      "test": 10778
+    }
+  },
+  "split_sha256": "0659215744c5de89d77e839b4108d4bd7439803edcbc5b68dc9d22a6882e79ce"
+}

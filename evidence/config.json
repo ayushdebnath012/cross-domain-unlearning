@@ -1,0 +1,122 @@
+{
+  "request_fraction": 0.05,
+  "pool": "all eligible before audit reservation",
+  "threads": 1,
+  "device": "NVIDIA B300 SXM6 PC",
+  "pytorch": "2.8.0+cu128",
+  "pandas": "2.2.3",
+  "numpy": "2.0.2",
+  "dg_revision": "468c9c514e508e7c3bc78258805615a6d348af11",
+  "dgcdr": {
+    "device": "cuda",
+    "source_domain": {
+      "NEG_PREFIX": "neg_"
+    },
+    "target_domain": {
+      "NEG_PREFIX": "neg_"
+    },
+    "embedding_size": 16,
+    "n_layers": 2,
+    "reg_weight": 0.001,
+    "temperature": 0.3,
+    "drop_rate": 0.1,
+    "connect_way": "concat",
+    "preference_disentangle": true,
+    "fuse_mode": "attention",
+    "loss_type": "BPR",
+    "attention_mode": "all",
+    "concat_mode": "part",
+    "cl_sim_weight": 0.01,
+    "cl_org_weight": 1,
+    "cl_decoder_weight": 0.01,
+    "item_negative": true,
+    "item_cl_weight": 0.01,
+    "item_mapping": false,
+    "item_disentangle": true,
+    "feature_mapping_way": "projection",
+    "mlp_hidden_size": [
+      256
+    ],
+    "activation_func": "leakyrelu",
+    "init_way": "xavier"
+  },
+  "dcd_xrec": {
+    "dimension": 16,
+    "graph_layers": 2,
+    "diffusion_steps": 8,
+    "diffusion_weight": 0.1,
+    "alignment_weight": 0.05,
+    "conditioning_mix": 0.5,
+    "inference_seed": 4307
+  },
+  "training": {
+    "movielens": {
+      "comedy": {
+        "DGCDR": {
+          "epochs": 400,
+          "batch_size": 4096,
+          "lr": 0.0001
+        },
+        "DCD-XRec-reproduction": {
+          "epochs": 100,
+          "batch_size": 65536,
+          "lr": 0.005
+        }
+      },
+      "drama": {
+        "DGCDR": {
+          "epochs": 400,
+          "batch_size": 4096,
+          "lr": 0.0001
+        },
+        "DCD-XRec-reproduction": {
+          "epochs": 100,
+          "batch_size": 65536,
+          "lr": 0.005
+        }
+      }
+    },
+    "douban": {
+      "books": {
+        "DGCDR": {
+          "epochs": 400,
+          "batch_size": 2048,
+          "lr": 0.0001
+        },
+        "DCD-XRec-reproduction": {
+          "epochs": 100,
+          "batch_size": 65536,
+          "lr": 0.005
+        }
+      },
+      "movies": {
+        "DGCDR": {
+          "epochs": 400,
+          "batch_size": 4096,
+          "lr": 0.0001
+        },
+        "DCD-XRec-reproduction": {
+          "epochs": 100,
+          "batch_size": 65536,
+          "lr": 0.005
+        }
+      }
+    }
+  },
+  "seeds": [
+    17,
+    29,
+    43,
+    71,
+    103
+  ],
+  "split_fingerprints": {
+    "movielens": "cac2fd0c64e6ea26ab5f9cab4ba8f0b78cef9d205ef81b75f4255d358b6c000b",
+    "douban": "a7062b6458456c5c260b6a9f7ef7f6c63e2a79332a7bf636b91ed7e2c62e72ae"
+  },
+  "cutoffs": [
+    20,
+    50,
+    100
+  ]
+}

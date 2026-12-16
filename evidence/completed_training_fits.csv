@@ -1,0 +1,601 @@
+dataset,deleted,retained,request_seed,backbone,stage,epoch_limit,fit,seed,epochs_run,selected_epoch,optimizer_steps,validation_users,val_recall20
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,203,100,100,200,0,
+douban,books,movies,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,204,100,100,500,0,
+douban,books,movies,103,DCD-XRec-reproduction,base,100,joint,103,100,100,700,0,
+douban,books,movies,103,DCD-XRec-reproduction,base,100,joint,103,100,100,700,0,
+douban,books,movies,103,DCD-XRec-reproduction,base,100,joint,10103,100,100,700,0,
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser original shard 0,203,29,19,1508,605,0.05628779356683396
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser original shard 1,204,12,2,1464,868,0.04611780736515797
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser reference shard 0,203,25,15,1300,605,0.05591360180698557
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser reference shard 1,204,14,4,1708,868,0.045819055010462746
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser update shard 0,203,25,15,1300,605,0.05591360180698557
+douban,books,movies,103,DGCDR,RecEraser,400,RecEraser update shard 1,204,14,4,1708,868,0.045819055010462746
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE original shard 0,203,33,23,1716,598,0.05878352432548626
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE original shard 1,204,13,3,1586,874,0.04535599815479788
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE reference shard 0,203,37,27,1924,598,0.058718333738132594
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE reference shard 1,204,14,4,1708,874,0.04589054530591418
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE update shard 0,203,37,27,1924,598,0.058718333738132594
+douban,books,movies,103,DGCDR,UltraRE,400,UltraRE update shard 1,204,14,4,1708,874,0.04589054530591418
+douban,books,movies,103,DGCDR,base,400,joint,103,14,4,2422,1490,0.053603987449498854
+douban,books,movies,103,DGCDR,base,400,joint,103,13,3,2249,1490,0.054268268236808345
+douban,books,movies,103,DGCDR,base,400,joint,10103,14,4,2422,1490,0.0528366110540146
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,117,100,100,400,0,
+douban,books,movies,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,118,100,100,300,0,
+douban,books,movies,17,DCD-XRec-reproduction,base,100,joint,17,100,100,700,0,
+douban,books,movies,17,DCD-XRec-reproduction,base,100,joint,17,100,100,700,0,
+douban,books,movies,17,DCD-XRec-reproduction,base,100,joint,10017,100,100,700,0,
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser original shard 0,117,13,3,1326,805,0.05408298311623036
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser original shard 1,118,21,11,1512,670,0.06254447188924861
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser reference shard 0,117,13,3,1326,805,0.05296749552828992
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser reference shard 1,118,20,10,1440,670,0.06302972834912414
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser update shard 0,117,13,3,1326,805,0.05296749552828992
+douban,books,movies,17,DGCDR,RecEraser,400,RecEraser update shard 1,118,20,10,1440,670,0.06302972834912414
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE original shard 0,117,13,3,1326,808,0.05290664260992043
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE original shard 1,118,19,9,1368,667,0.062119991627693966
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE reference shard 0,117,19,9,1938,808,0.052411968519258424
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE reference shard 1,118,17,7,1224,667,0.06206512974934284
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE update shard 0,117,19,9,1938,808,0.052411968519258424
+douban,books,movies,17,DGCDR,UltraRE,400,UltraRE update shard 1,118,17,7,1224,667,0.06206512974934284
+douban,books,movies,17,DGCDR,base,400,joint,17,14,4,2422,1490,0.05329706221126445
+douban,books,movies,17,DGCDR,base,400,joint,17,13,3,2249,1490,0.0532918030157872
+douban,books,movies,17,DGCDR,base,400,joint,10017,18,8,3114,1490,0.05373312100317357
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,130,100,100,300,0,
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,130,100,100,300,0,
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,130,100,100,300,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,130,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,130,100,100,300,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,129,100,100,400,0,
+douban,books,movies,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,130,100,100,300,0,
+douban,books,movies,29,DCD-XRec-reproduction,base,100,joint,29,100,100,700,0,
+douban,books,movies,29,DCD-XRec-reproduction,base,100,joint,29,100,100,700,0,
+douban,books,movies,29,DCD-XRec-reproduction,base,100,joint,10029,100,100,700,0,
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser original shard 0,129,14,4,1316,753,0.047677420162702225
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser original shard 1,130,20,10,1600,720,0.061524154618804006
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser reference shard 0,129,14,4,1316,753,0.04956803239593072
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser reference shard 1,130,17,7,1360,720,0.061764700002556044
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser update shard 0,129,14,4,1316,753,0.04956803239593072
+douban,books,movies,29,DGCDR,RecEraser,400,RecEraser update shard 1,130,17,7,1360,720,0.061764700002556044
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE original shard 0,129,14,4,1302,748,0.04807744768171267
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE original shard 1,130,19,9,1539,725,0.06012461647897876
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE reference shard 0,129,15,5,1395,748,0.04973493558250804
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE reference shard 1,130,21,11,1701,725,0.060652850465167316
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE update shard 0,129,15,5,1395,748,0.04973493558250804
+douban,books,movies,29,DGCDR,UltraRE,400,UltraRE update shard 1,130,21,11,1701,725,0.060652850465167316
+douban,books,movies,29,DGCDR,base,400,joint,29,12,2,2076,1490,0.05372532052205962
+douban,books,movies,29,DGCDR,base,400,joint,29,13,3,2249,1490,0.05381897741849945
+douban,books,movies,29,DGCDR,base,400,joint,10029,18,8,3114,1490,0.05396250333089844
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,143,100,100,300,0,
+douban,books,movies,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,144,100,100,500,0,
+douban,books,movies,43,DCD-XRec-reproduction,base,100,joint,43,100,100,700,0,
+douban,books,movies,43,DCD-XRec-reproduction,base,100,joint,43,100,100,700,0,
+douban,books,movies,43,DCD-XRec-reproduction,base,100,joint,10043,100,100,700,0,
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser original shard 0,143,55,45,3080,598,0.059726784059640936
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser original shard 1,144,15,5,1770,870,0.045500011051245695
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser reference shard 0,143,29,19,1624,598,0.05835439180865892
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser reference shard 1,144,15,5,1770,870,0.04513538534090292
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser update shard 0,143,29,19,1624,598,0.05835439180865892
+douban,books,movies,43,DGCDR,RecEraser,400,RecEraser update shard 1,144,15,5,1770,870,0.04513538534090292
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE original shard 0,143,31,21,1705,598,0.05861201703443551
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE original shard 1,144,15,5,1770,870,0.04603391358845434
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE reference shard 0,143,42,32,2310,598,0.05852266283938186
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE reference shard 1,144,16,6,1888,870,0.045180227670590496
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE update shard 0,143,42,32,2310,598,0.05852266283938186
+douban,books,movies,43,DGCDR,UltraRE,400,UltraRE update shard 1,144,16,6,1888,870,0.045180227670590496
+douban,books,movies,43,DGCDR,base,400,joint,43,14,4,2422,1490,0.05228699311347723
+douban,books,movies,43,DGCDR,base,400,joint,43,14,4,2422,1490,0.05263101723280161
+douban,books,movies,43,DGCDR,base,400,joint,10043,25,15,4325,1490,0.05294995888505398
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,171,100,100,200,0,
+douban,books,movies,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,172,100,100,500,0,
+douban,books,movies,71,DCD-XRec-reproduction,base,100,joint,71,100,100,700,0,
+douban,books,movies,71,DCD-XRec-reproduction,base,100,joint,71,100,100,700,0,
+douban,books,movies,71,DCD-XRec-reproduction,base,100,joint,10071,100,100,700,0,
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser original shard 0,171,17,7,714,609,0.06480936822458813
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser original shard 1,172,12,2,1584,861,0.04726079977130832
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser reference shard 0,171,17,7,714,609,0.06492086384736977
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser reference shard 1,172,15,5,1980,861,0.04662600149082619
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser update shard 0,171,17,7,714,609,0.06492086384736977
+douban,books,movies,71,DGCDR,RecEraser,400,RecEraser update shard 1,172,15,5,1980,861,0.04662600149082619
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE original shard 0,171,17,7,731,615,0.06516117588837922
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE original shard 1,172,12,2,1572,857,0.045645187169860824
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE reference shard 0,171,17,7,731,615,0.0660097544810144
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE reference shard 1,172,24,14,3144,857,0.04498146261006368
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE update shard 0,171,17,7,731,615,0.0660097544810144
+douban,books,movies,71,DGCDR,UltraRE,400,UltraRE update shard 1,172,24,14,3144,857,0.04498146261006368
+douban,books,movies,71,DGCDR,base,400,joint,71,12,2,2076,1490,0.052955779209570494
+douban,books,movies,71,DGCDR,base,400,joint,71,18,8,3114,1490,0.05250347205192347
+douban,books,movies,71,DGCDR,base,400,joint,10071,19,9,3287,1490,0.0530722216009655
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,203,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,204,100,100,400,0,
+douban,movies,books,103,DCD-XRec-reproduction,base,100,joint,103,100,100,700,0,
+douban,movies,books,103,DCD-XRec-reproduction,base,100,joint,103,100,100,700,0,
+douban,movies,books,103,DCD-XRec-reproduction,base,100,joint,10103,100,100,700,0,
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser original shard 0,203,22,12,902,243,0.04898187580920288
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser original shard 1,204,49,39,2058,284,0.12442721796650542
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser reference shard 0,203,27,17,1107,243,0.04793797366585047
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser reference shard 1,204,45,35,1845,284,0.12206256865122816
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser update shard 0,203,27,17,1107,243,0.04793797366585047
+douban,movies,books,103,DGCDR,RecEraser,400,RecEraser update shard 1,204,45,35,1845,284,0.12206256865122816
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE original shard 0,203,24,14,984,247,0.04978644196879208
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE original shard 1,204,32,22,1344,279,0.12081724309273958
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE reference shard 0,203,24,14,984,247,0.04645150306216534
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE reference shard 1,204,31,21,1271,279,0.12201286471056232
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE update shard 0,203,24,14,984,247,0.04645150306216534
+douban,movies,books,103,DGCDR,UltraRE,400,UltraRE update shard 1,204,31,21,1271,279,0.12201286471056232
+douban,movies,books,103,DGCDR,base,400,joint,103,21,11,1743,548,0.08305028309458938
+douban,movies,books,103,DGCDR,base,400,joint,103,18,8,1476,548,0.08057871672812013
+douban,movies,books,103,DGCDR,base,400,joint,10103,21,11,1722,548,0.07927441501551347
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,117,100,100,400,0,
+douban,movies,books,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,118,100,100,300,0,
+douban,movies,books,17,DCD-XRec-reproduction,base,100,joint,17,100,100,700,0,
+douban,movies,books,17,DCD-XRec-reproduction,base,100,joint,17,100,100,700,0,
+douban,movies,books,17,DCD-XRec-reproduction,base,100,joint,10017,100,100,700,0,
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser original shard 0,117,30,20,1290,294,0.105263834312339
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser original shard 1,118,36,26,1404,232,0.05128259532858138
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser reference shard 0,117,36,26,1512,294,0.09921000224560178
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser reference shard 1,118,33,23,1287,232,0.05305352932501446
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser update shard 0,117,36,26,1512,294,0.09921000224560178
+douban,movies,books,17,DGCDR,RecEraser,400,RecEraser update shard 1,118,33,23,1287,232,0.05305352932501446
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE original shard 0,117,31,21,1333,296,0.10220423959954963
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE original shard 1,118,22,12,858,231,0.053134850141663366
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE reference shard 0,117,34,24,1428,296,0.10457321071852077
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE reference shard 1,118,34,24,1326,231,0.056957028570813764
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE update shard 0,117,34,24,1428,296,0.10457321071852077
+douban,movies,books,17,DGCDR,UltraRE,400,UltraRE update shard 1,118,34,24,1326,231,0.056957028570813764
+douban,movies,books,17,DGCDR,base,400,joint,17,18,8,1476,548,0.07763235593264294
+douban,movies,books,17,DGCDR,base,400,joint,17,19,9,1539,548,0.08074670060960767
+douban,movies,books,17,DGCDR,base,400,joint,10017,20,10,1620,548,0.06409493194813866
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,129,100,100,400,0,
+douban,movies,books,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,130,100,100,300,0,
+douban,movies,books,29,DCD-XRec-reproduction,base,100,joint,29,100,100,700,0,
+douban,movies,books,29,DCD-XRec-reproduction,base,100,joint,29,100,100,700,0,
+douban,movies,books,29,DCD-XRec-reproduction,base,100,joint,10029,100,100,700,0,
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser original shard 0,129,33,23,1485,253,0.06296432503812685
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser original shard 1,130,55,45,2090,266,0.06571125997423677
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser reference shard 0,129,26,16,1144,253,0.06850394722782058
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser reference shard 1,130,38,28,1406,266,0.06318266562233414
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser update shard 0,129,26,16,1144,253,0.06850394722782058
+douban,movies,books,29,DGCDR,RecEraser,400,RecEraser update shard 1,130,38,28,1406,266,0.06318266562233414
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE original shard 0,129,50,40,2250,254,0.06540217782214576
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE original shard 1,130,46,36,1748,269,0.07393320929014474
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE reference shard 0,129,26,16,1144,254,0.058324088336985436
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE reference shard 1,130,41,31,1517,269,0.061167691723602736
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE update shard 0,129,26,16,1144,254,0.058324088336985436
+douban,movies,books,29,DGCDR,UltraRE,400,UltraRE update shard 1,130,41,31,1517,269,0.061167691723602736
+douban,movies,books,29,DGCDR,base,400,joint,29,20,10,1640,548,0.07329743353442818
+douban,movies,books,29,DGCDR,base,400,joint,29,18,8,1458,548,0.07710130909925267
+douban,movies,books,29,DGCDR,base,400,joint,10029,19,9,1539,548,0.08945632879676178
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,143,100,100,300,0,
+douban,movies,books,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,144,100,100,400,0,
+douban,movies,books,43,DCD-XRec-reproduction,base,100,joint,43,100,100,700,0,
+douban,movies,books,43,DCD-XRec-reproduction,base,100,joint,43,100,100,700,0,
+douban,movies,books,43,DCD-XRec-reproduction,base,100,joint,10043,100,100,700,0,
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser original shard 0,143,34,24,1360,263,0.08657631301916402
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser original shard 1,144,28,18,1204,265,0.06056604451896915
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser reference shard 0,143,29,19,1160,263,0.08629845399605784
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser reference shard 1,144,63,53,2646,265,0.06826292755973533
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser update shard 0,143,29,19,1160,263,0.08629845399605784
+douban,movies,books,43,DGCDR,RecEraser,400,RecEraser update shard 1,144,63,53,2646,265,0.06826292755973533
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE original shard 0,143,22,12,880,264,0.08454788737890875
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE original shard 1,144,29,19,1247,263,0.06648721200669344
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE reference shard 0,143,34,24,1326,264,0.08389419165942356
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE reference shard 1,144,31,21,1302,263,0.06651864994638818
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE update shard 0,143,34,24,1326,264,0.08389419165942356
+douban,movies,books,43,DGCDR,UltraRE,400,UltraRE update shard 1,144,31,21,1302,263,0.06651864994638818
+douban,movies,books,43,DGCDR,base,400,joint,43,28,18,2324,548,0.06985580826690288
+douban,movies,books,43,DGCDR,base,400,joint,43,20,10,1620,548,0.08092131253256081
+douban,movies,books,43,DGCDR,base,400,joint,10043,18,8,1458,548,0.07759449841303359
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,171,100,100,400,0,
+douban,movies,books,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,172,100,100,300,0,
+douban,movies,books,71,DCD-XRec-reproduction,base,100,joint,71,100,100,700,0,
+douban,movies,books,71,DCD-XRec-reproduction,base,100,joint,71,100,100,700,0,
+douban,movies,books,71,DCD-XRec-reproduction,base,100,joint,10071,100,100,700,0,
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser original shard 0,171,24,14,1032,287,0.11146837342280218
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser original shard 1,172,31,21,1240,241,0.05276206819983004
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser reference shard 0,171,24,14,1008,287,0.11260333021977989
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser reference shard 1,172,23,13,897,241,0.04036146909912236
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser update shard 0,171,24,14,1008,287,0.11260333021977989
+douban,movies,books,71,DGCDR,RecEraser,400,RecEraser update shard 1,172,23,13,897,241,0.04036146909912236
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE original shard 0,171,25,15,1075,288,0.1013030942924035
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE original shard 1,172,43,33,1720,241,0.04621682652093391
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE reference shard 0,171,24,14,1008,288,0.09987136629817552
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE reference shard 1,172,33,23,1287,241,0.04168146493673212
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE update shard 0,171,24,14,1008,288,0.09987136629817552
+douban,movies,books,71,DGCDR,UltraRE,400,UltraRE update shard 1,172,33,23,1287,241,0.04168146493673212
+douban,movies,books,71,DGCDR,base,400,joint,71,50,40,4100,548,0.07439261540407499
+douban,movies,books,71,DGCDR,base,400,joint,71,19,9,1539,548,0.06075568358391911
+douban,movies,books,71,DGCDR,base,400,joint,10071,19,9,1539,548,0.07251977951772307
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,203,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,204,100,100,300,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,base,100,joint,103,100,100,500,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,base,100,joint,103,100,100,500,0,
+movielens,comedy,drama,103,DCD-XRec-reproduction,base,100,joint,10103,100,100,500,0,
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser original shard 0,203,43,33,989,638,0.10534705414666622
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser original shard 1,204,77,67,2156,539,0.07781679516427825
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser reference shard 0,203,34,24,782,638,0.1059673701213066
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser reference shard 1,204,64,54,1792,539,0.07829853606892853
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser update shard 0,203,34,24,782,638,0.1059673701213066
+movielens,comedy,drama,103,DGCDR,RecEraser,400,RecEraser update shard 1,204,64,54,1792,539,0.07829853606892853
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE original shard 0,203,19,9,437,634,0.10485325002976684
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE original shard 1,204,95,85,2660,543,0.07773901030228858
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE reference shard 0,203,26,16,598,634,0.10449563136334052
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE reference shard 1,204,67,57,1876,543,0.07343936904486409
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE update shard 0,203,26,16,598,634,0.10449563136334052
+movielens,comedy,drama,103,DGCDR,UltraRE,400,UltraRE update shard 1,204,67,57,1876,543,0.07343936904486409
+movielens,comedy,drama,103,DGCDR,base,400,joint,103,154,144,7700,1177,0.10213608462531808
+movielens,comedy,drama,103,DGCDR,base,400,joint,103,182,172,9100,1177,0.10948450089451489
+movielens,comedy,drama,103,DGCDR,base,400,joint,10103,53,43,2650,1177,0.08949740261450134
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,117,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,118,100,100,300,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,base,100,joint,17,100,100,500,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,base,100,joint,17,100,100,500,0,
+movielens,comedy,drama,17,DCD-XRec-reproduction,base,100,joint,10017,100,100,500,0,
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser original shard 0,117,94,84,2162,439,0.07759799520229392
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser original shard 1,118,18,8,504,738,0.09568425580968222
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser reference shard 0,117,66,56,1518,439,0.07352410133448167
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser reference shard 1,118,19,9,532,738,0.09602276595185585
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser update shard 0,117,66,56,1518,439,0.07352410133448167
+movielens,comedy,drama,17,DGCDR,RecEraser,400,RecEraser update shard 1,118,19,9,532,738,0.09602276595185585
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE original shard 0,117,85,75,1955,438,0.07760458723442547
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE original shard 1,118,18,8,504,739,0.09570110690185737
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE reference shard 0,117,89,79,2047,438,0.07792124693631182
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE reference shard 1,118,19,9,532,739,0.09594542238005742
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE update shard 0,117,89,79,2047,438,0.07792124693631182
+movielens,comedy,drama,17,DGCDR,UltraRE,400,UltraRE update shard 1,118,19,9,532,739,0.09594542238005742
+movielens,comedy,drama,17,DGCDR,base,400,joint,17,51,41,2550,1177,0.09011953871243014
+movielens,comedy,drama,17,DGCDR,base,400,joint,17,49,39,2450,1177,0.08941248316530616
+movielens,comedy,drama,17,DGCDR,base,400,joint,10017,98,88,4900,1177,0.09501209588695447
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,129,100,100,200,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,130,100,100,400,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,base,100,joint,29,100,100,500,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,base,100,joint,29,100,100,500,0,
+movielens,comedy,drama,29,DCD-XRec-reproduction,base,100,joint,10029,100,100,500,0,
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser original shard 0,129,231,221,3696,366,0.11192239399065602
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser original shard 1,130,24,14,816,811,0.08636643191283615
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser reference shard 0,129,236,226,3776,366,0.11308962293144238
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser reference shard 1,130,27,17,918,811,0.08651284182799364
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser update shard 0,129,236,226,3776,366,0.11308962293144238
+movielens,comedy,drama,29,DGCDR,RecEraser,400,RecEraser update shard 1,130,27,17,918,811,0.08651284182799364
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE original shard 0,129,96,86,1536,366,0.08262231329518638
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE original shard 1,130,18,8,612,811,0.08501347292493429
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE reference shard 0,129,53,43,848,366,0.07200046405294303
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE reference shard 1,130,31,21,1054,811,0.08610738476327047
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE update shard 0,129,53,43,848,366,0.07200046405294303
+movielens,comedy,drama,29,DGCDR,UltraRE,400,UltraRE update shard 1,130,31,21,1054,811,0.08610738476327047
+movielens,comedy,drama,29,DGCDR,base,400,joint,29,206,196,10300,1177,0.10947349345494099
+movielens,comedy,drama,29,DGCDR,base,400,joint,29,61,51,3050,1177,0.09225078752216337
+movielens,comedy,drama,29,DGCDR,base,400,joint,10029,62,52,3100,1177,0.09235008294146678
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,143,100,100,400,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,143,100,100,300,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,143,100,100,300,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,143,100,100,400,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,143,100,100,300,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,143,100,100,300,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,144,100,100,200,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,base,100,joint,43,100,100,500,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,base,100,joint,43,100,100,500,0,
+movielens,comedy,drama,43,DCD-XRec-reproduction,base,100,joint,10043,100,100,500,0,
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser original shard 0,143,71,61,2272,611,0.07620765097661443
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser original shard 1,144,118,108,2242,566,0.11262906463810127
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser reference shard 0,143,93,83,2976,611,0.0771071430287427
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser reference shard 1,144,98,88,1862,566,0.11532467092483485
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser update shard 0,143,93,83,2976,611,0.0771071430287427
+movielens,comedy,drama,43,DGCDR,RecEraser,400,RecEraser update shard 1,144,98,88,1862,566,0.11532467092483485
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE original shard 0,143,75,65,2400,605,0.07834960108053457
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE original shard 1,144,129,119,2451,572,0.11250814583544967
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE reference shard 0,143,98,88,3136,605,0.07811870678119194
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE reference shard 1,144,32,22,608,572,0.09765942765524337
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE update shard 0,143,98,88,3136,605,0.07811870678119194
+movielens,comedy,drama,43,DGCDR,UltraRE,400,UltraRE update shard 1,144,32,22,608,572,0.09765942765524337
+movielens,comedy,drama,43,DGCDR,base,400,joint,43,59,49,2950,1177,0.09262293057000162
+movielens,comedy,drama,43,DGCDR,base,400,joint,43,164,154,8200,1177,0.1026769433364965
+movielens,comedy,drama,43,DGCDR,base,400,joint,10043,89,79,4450,1177,0.09371058193307821
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,172,100,100,400,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,172,100,100,300,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,172,100,100,300,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,172,100,100,400,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,172,100,100,400,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,171,100,100,200,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,172,100,100,400,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,base,100,joint,71,100,100,500,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,base,100,joint,71,100,100,500,0,
+movielens,comedy,drama,71,DCD-XRec-reproduction,base,100,joint,10071,100,100,500,0,
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser original shard 0,171,112,102,2128,453,0.09705174710603647
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser original shard 1,172,17,7,544,724,0.08509220020301701
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser reference shard 0,171,113,103,2147,453,0.09770053949172922
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser reference shard 1,172,55,45,1760,724,0.08779886424104415
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser update shard 0,171,113,103,2147,453,0.09770053949172922
+movielens,comedy,drama,71,DGCDR,RecEraser,400,RecEraser update shard 1,172,55,45,1760,724,0.08779886424104415
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE original shard 0,171,123,113,2337,460,0.09604536330419645
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE original shard 1,172,46,36,1472,717,0.08786930905648142
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE reference shard 0,171,136,126,2584,460,0.09669852192375908
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE reference shard 1,172,44,34,1408,717,0.08847271257069143
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE update shard 0,171,136,126,2584,460,0.09669852192375908
+movielens,comedy,drama,71,DGCDR,UltraRE,400,UltraRE update shard 1,172,44,34,1408,717,0.08847271257069143
+movielens,comedy,drama,71,DGCDR,base,400,joint,71,251,241,12550,1177,0.11179067401689388
+movielens,comedy,drama,71,DGCDR,base,400,joint,71,200,190,10000,1177,0.11160066281895294
+movielens,comedy,drama,71,DGCDR,base,400,joint,10071,89,79,4450,1177,0.09316374719738331
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,203,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,204,100,100,300,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,base,100,joint,103,100,100,500,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,base,100,joint,103,100,100,500,0,
+movielens,drama,comedy,103,DCD-XRec-reproduction,base,100,joint,10103,100,100,500,0,
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser original shard 0,203,122,112,2440,440,0.14901426886730504
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser original shard 1,204,44,34,1188,615,0.16423948222597942
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser reference shard 0,203,155,145,3100,440,0.1524318611937894
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser reference shard 1,204,47,37,1222,615,0.1650717603933025
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser update shard 0,203,155,145,3100,440,0.1524318611937894
+movielens,drama,comedy,103,DGCDR,RecEraser,400,RecEraser update shard 1,204,47,37,1222,615,0.1650717603933025
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE original shard 0,203,104,94,2080,441,0.1632275765075013
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE original shard 1,204,58,48,1566,614,0.16650982626680283
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE reference shard 0,203,116,106,2320,441,0.16046737973492636
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE reference shard 1,204,17,7,442,614,0.15689200487717436
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE update shard 0,203,116,106,2320,441,0.16046737973492636
+movielens,drama,comedy,103,DGCDR,UltraRE,400,UltraRE update shard 1,204,17,7,442,614,0.15689200487717436
+movielens,drama,comedy,103,DGCDR,base,400,joint,103,117,107,5499,1059,0.17811138494439582
+movielens,drama,comedy,103,DGCDR,base,400,joint,103,128,118,5760,1059,0.17744807935233975
+movielens,drama,comedy,103,DGCDR,base,400,joint,10103,62,52,2790,1059,0.17034936295413172
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,117,100,100,200,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,118,100,100,400,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,base,100,joint,17,100,100,500,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,base,100,joint,17,100,100,500,0,
+movielens,drama,comedy,17,DCD-XRec-reproduction,base,100,joint,10017,100,100,500,0,
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser original shard 0,117,21,11,273,265,0.08516846360731742
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser original shard 1,118,18,8,612,790,0.16422837237738813
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser reference shard 0,117,23,13,276,265,0.09491119808317973
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser reference shard 1,118,20,10,680,790,0.16455775415688162
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser update shard 0,117,23,13,276,265,0.09491119808317973
+movielens,drama,comedy,17,DGCDR,RecEraser,400,RecEraser update shard 1,118,20,10,680,790,0.16455775415688162
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE original shard 0,117,22,12,264,260,0.08968767707072316
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE original shard 1,118,22,12,748,795,0.16639193510602798
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE reference shard 0,117,19,9,228,260,0.09128305262337748
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE reference shard 1,118,22,12,748,795,0.16745555183796648
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE update shard 0,117,19,9,228,260,0.09128305262337748
+movielens,drama,comedy,17,DGCDR,UltraRE,400,UltraRE update shard 1,118,22,12,748,795,0.16745555183796648
+movielens,drama,comedy,17,DGCDR,base,400,joint,17,110,100,5060,1059,0.17995606521946214
+movielens,drama,comedy,17,DGCDR,base,400,joint,17,46,36,2070,1059,0.1610963456446793
+movielens,drama,comedy,17,DGCDR,base,400,joint,10017,91,81,4095,1059,0.1788391252455669
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,129,100,100,400,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,130,100,100,200,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,base,100,joint,29,100,100,500,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,base,100,joint,29,100,100,500,0,
+movielens,drama,comedy,29,DCD-XRec-reproduction,base,100,joint,10029,100,100,500,0,
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser original shard 0,129,46,36,1564,798,0.1722280115378996
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser original shard 1,130,20,10,260,255,0.07846170196462264
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser reference shard 0,129,25,15,825,798,0.17148732864083818
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser reference shard 1,130,19,9,247,255,0.07628075946804169
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser update shard 0,129,25,15,825,798,0.17148732864083818
+movielens,drama,comedy,29,DGCDR,RecEraser,400,RecEraser update shard 1,130,19,9,247,255,0.07628075946804169
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE original shard 0,129,20,10,680,794,0.1726055551387969
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE original shard 1,130,51,41,663,259,0.07876738828666084
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE reference shard 0,129,18,8,594,794,0.1742956156960645
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE reference shard 1,130,49,39,637,259,0.07835983787911044
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE update shard 0,129,18,8,594,794,0.1742956156960645
+movielens,drama,comedy,29,DGCDR,UltraRE,400,UltraRE update shard 1,130,49,39,637,259,0.07835983787911044
+movielens,drama,comedy,29,DGCDR,base,400,joint,29,51,41,2346,1059,0.16011173960355368
+movielens,drama,comedy,29,DGCDR,base,400,joint,29,39,29,1755,1059,0.1600569289396892
+movielens,drama,comedy,29,DGCDR,base,400,joint,10029,114,104,5130,1059,0.1758144956510247
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,143,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,144,100,100,300,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,base,100,joint,43,100,100,500,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,base,100,joint,43,100,100,500,0,
+movielens,drama,comedy,43,DCD-XRec-reproduction,base,100,joint,10043,100,100,500,0,
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser original shard 0,143,98,88,2058,416,0.14764855821295983
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser original shard 1,144,105,95,2730,640,0.1692151074146322
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser reference shard 0,143,79,69,1659,416,0.14185222209367224
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser reference shard 1,144,42,32,1050,640,0.15534127275006307
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser update shard 0,143,79,69,1659,416,0.14185222209367224
+movielens,drama,comedy,43,DGCDR,RecEraser,400,RecEraser update shard 1,144,42,32,1050,640,0.15534127275006307
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE original shard 0,143,98,88,2156,420,0.14421226172377738
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE original shard 1,144,72,62,1800,636,0.16460580745339173
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE reference shard 0,143,106,96,2226,420,0.14719369492078496
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE reference shard 1,144,64,54,1536,636,0.16113304704631548
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE update shard 0,143,106,96,2226,420,0.14719369492078496
+movielens,drama,comedy,43,DGCDR,UltraRE,400,UltraRE update shard 1,144,64,54,1536,636,0.16113304704631548
+movielens,drama,comedy,43,DGCDR,base,400,joint,43,47,37,2162,1059,0.16199354519243425
+movielens,drama,comedy,43,DGCDR,base,400,joint,43,129,119,5805,1059,0.18259759010216292
+movielens,drama,comedy,43,DGCDR,base,400,joint,10043,85,75,3825,1059,0.1717023325017188
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser original shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser reference shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,RecEraser,100,RecEraser update shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE original shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE reference shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 0,171,100,100,200,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,UltraRE,100,UltraRE update shard 1,172,100,100,400,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,base,100,joint,71,100,100,500,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,base,100,joint,71,100,100,500,0,
+movielens,drama,comedy,71,DCD-XRec-reproduction,base,100,joint,10071,100,100,500,0,
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser original shard 0,171,82,72,1066,206,0.11322685050837276
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser original shard 1,172,17,7,561,850,0.17548362731527667
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser reference shard 0,171,47,37,611,206,0.0997349188555282
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser reference shard 1,172,21,11,672,850,0.1740550582606763
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser update shard 0,171,47,37,611,206,0.0997349188555282
+movielens,drama,comedy,71,DGCDR,RecEraser,400,RecEraser update shard 1,172,21,11,672,850,0.1740550582606763
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE original shard 0,171,26,16,338,208,0.09202788268137971
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE original shard 1,172,17,7,561,848,0.17729776451058402
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE reference shard 0,171,25,15,325,208,0.09145858352434016
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE reference shard 1,172,21,11,672,848,0.17702059748178897
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE update shard 0,171,25,15,325,208,0.09145858352434016
+movielens,drama,comedy,71,DGCDR,UltraRE,400,UltraRE update shard 1,172,21,11,672,848,0.17702059748178897
+movielens,drama,comedy,71,DGCDR,base,400,joint,71,103,93,4738,1059,0.1757493430946809
+movielens,drama,comedy,71,DGCDR,base,400,joint,71,91,81,4095,1059,0.18085647094709048
+movielens,drama,comedy,71,DGCDR,base,400,joint,10071,123,113,5535,1059,0.18272073725026028

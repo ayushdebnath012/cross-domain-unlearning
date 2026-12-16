@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+pipeline/data/
+pipeline/cache/
+pipeline/graph_results/
+pipeline/upstream/
+pipeline/logs/
+*.tar.gz
+*.zip
+tables/
+figures/

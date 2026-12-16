@@ -1,0 +1,46 @@
+{
+  "dataset": "douban",
+  "source": "https://github.com/DeepGraphLearning/RecommenderSystems/tree/master/socialRec#douban-data",
+  "raw_sha256": {
+    "douban.gz": "8c2106750f457c8770d125718041f518ab088b6f8696c21c5e1764d85ff6a993"
+  },
+  "positive_rating_min": 4,
+  "duplicate": "earliest positive",
+  "user_hash_sample_percent": 15,
+  "user_cap": 5000,
+  "cap_seed": 71,
+  "cutoffs_utc_seconds": [
+    1429459200,
+    1458921600
+  ],
+  "retained_users": 4182,
+  "train_overlap": 2156,
+  "eligible_before_audit_reservation": 603,
+  "domains": {
+    "books": {
+      "users": 2367,
+      "items": 31896,
+      "train_users": 2242,
+      "train_items": 26156,
+      "train_raw": 72133,
+      "train": 72133,
+      "validation_raw": 6174,
+      "validation": 3296,
+      "test_raw": 9535,
+      "test": 4315
+    },
+    "movies": {
+      "users": 4136,
+      "items": 25062,
+      "train_users": 4096,
+      "train_items": 20635,
+      "train_raw": 354165,
+      "train": 354165,
+      "validation_raw": 45142,
+      "validation": 30255,
+      "test_raw": 40672,
+      "test": 21011
+    }
+  },
+  "split_sha256": "26877af4362dbc242c07951b26a6ba3c371227f4529606125e93e09adf6ee005"
+}

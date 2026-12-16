@@ -1,0 +1,9 @@
+# Versions used for the paper: torch 2.8.0 (CUDA 12.8), numpy 2.0.2, pandas 2.2.3.
+# RecBole is installed separately with --no-deps (see README).
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+tensorboard
