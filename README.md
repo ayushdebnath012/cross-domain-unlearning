@@ -2,21 +2,21 @@
 
 Code and aggregate results for the WWW '27 Resource Track paper *A Benchmark for Cross-Domain Recommendation Unlearning*.
 
-A user asks a cross-domain recommender to forget their history in one domain (the source) while keeping their history in the other (the target). The benchmark checks how well unlearning methods carry out this request on two cross-domain backbones. It reports four criteria:
+A user asks a cross-domain recommender to forget their history in one domain (the source) while keeping their history in the other (the target). The benchmark checks how well unlearning methods carry out this request on two cross-domain backbones. It reports four aspects:
 
-| Criterion | Measure |
+| Aspect | Measure |
 |---|---|
-| Source membership | AUROC of a membership inference attack that predicts source membership from target scores (0.5 is chance) |
+| Unlearning effectiveness | AUROC of a membership inference attack that predicts source membership from target scores (0.5 is chance) |
 | Ranking agreement | Top-k overlap with the retrained model |
-| Target utility | Recall and NDCG at k = 20, 50 and 100, for requesters and for 128 other users |
-| Efficiency | Deletion time and speedup over retraining |
+| Recommendation utility | Recall and NDCG at k = 20, 50 and 100, for selected users and for 128 other users |
+| Unlearning efficiency | Unlearning time and speedup over retraining |
 
-**Design.** Four deletion directions: Comedy ↔ Drama on MovieLens 10M and Books ↔ Movies on Douban. Two backbones: DGCDR, and our reduced reconstruction of DCD-XRec. Five requester draws, each a random 5% of eligible users. The benchmark compares seven methods with Original (before deletion), Retrain (same initialization, retained data) and Independent retrain (new initialization). Partitioned methods are compared with full rebuilds of their own ensembles.
+**Design.** Four deletion directions: Comedy ↔ Drama on MovieLens 10M and Books ↔ Movies on Douban. Two backbones: DGCDR, and our reduced reconstruction of DCD-XRec. Five independent runs, each selecting a random 5% of eligible users. The benchmark compares seven methods with Original (before deletion) and Retrain (same initialization, retained data). The aggregate files also keep an independent retrain (new initialization), which the paper's tables omit. Partitioned methods are compared with full rebuilds of their own ensembles.
 
 | Family | Methods |
 |---|---|
 | Partitioned (two shards) | RecEraser, UltraRE |
-| Joint embedding updates | SCIF, IFRU, GSGCF-RU, UnlearnRec, Obliviate |
+| Approximate unlearning | SCIF, GSGCF-RU, IFRU, UnlearnRec, Obliviate |
 
 All methods are our adaptations to cross-domain graph models, not the authors' released code.
 
@@ -37,7 +37,7 @@ python evidence/paper_tables.py tables     # LaTeX tables in tables/
 python evidence/paper_figures.py figures   # PDF and SVG figures in figures/
 ```
 
-`paper_tables.py` checks that each setting has all five draws before writing a table.
+`paper_tables.py` checks that each setting has all five runs before writing a table.
 
 ## Rerun the benchmark
 
@@ -103,11 +103,11 @@ python graph_run.py --datasets douban --directions 0 --seeds 17 --backbones DGCD
 |---|---|
 | `--datasets` | `movielens`, `douban` |
 | `--directions` | `0` deletes the first domain (Comedy, Books); `1` deletes the second (Drama, Movies) |
-| `--seeds` | requester draws `17 29 43 71 103` |
+| `--seeds` | user selections for the five runs, `17 29 43 71 103` |
 | `--backbones` | `DGCDR`, `DCD-XRec-reproduction` |
-| `--stages` | `base` (Original and both retrains), `updates` (joint methods), `RecEraser`, `UltraRE` |
+| `--stages` | `base` (Original and both retrains), `updates` (approximate methods), `RecEraser`, `UltraRE` |
 
-Finished stages are skipped, so an interrupted run can be resumed. Results go to `graph_results/` and model checkpoints to `cache/`. The collection scripts write `per_seed.csv`, `paired_comparisons.csv`, `cohorts.csv`, `completed_training_fits.csv`, `auc_sensitivity.csv`, `method-means.csv` and `shards.csv` to `graph_results/`. These correspond to the files in `evidence/`. The `seed` column identifies the requester draw.
+Finished stages are skipped, so an interrupted run can be resumed. Results go to `graph_results/` and model checkpoints to `cache/`. The collection scripts write `per_seed.csv`, `paired_comparisons.csv`, `cohorts.csv`, `completed_training_fits.csv`, `auc_sensitivity.csv`, `method-means.csv` and `shards.csv` to `graph_results/`. These correspond to the files in `evidence/`. The `seed` column identifies the run.
 
 Workers shared one GPU, so absolute times depend on load. Each speedup compares an update with its matching retraining run in the same draw.
 
@@ -118,7 +118,7 @@ Workers shared one GPU, so absolute times depend on load. Each speedup compares 
 | `dgcdr.py` | Wrapper around the released DGCDR model |
 | `dcd_xrec.py` | Reduced DCD-XRec reconstruction |
 | `graph_run.py` | Runs the benchmark |
-| `graph_updates.py` | Joint update methods |
+| `graph_updates.py` | Approximate unlearning methods |
 | `graph_ensemble.py` | RecEraser and UltraRE |
 
 ## Evidence files
@@ -128,14 +128,14 @@ Workers shared one GPU, so absolute times depend on load. Each speedup compares 
 | `per_seed.csv` | 1,680 records: 4 directions × 2 backbones × 5 draws × 14 models (including references) × 3 cutoffs. Times repeat across cutoffs. |
 | `paired_comparisons.csv` | Within-draw differences from the matching reference, with 95% t-intervals over the five draws |
 | `method-means.csv` | Means over all 40 trials per method and cutoff, with median time and speedup |
-| `cohorts.csv` | Eligible users, requesters, audit pairs and deleted source interactions per draw |
+| `cohorts.csv` | Eligible users, selected users, audit pairs and deleted source interactions per draw |
 | `shards.csv` | Shards affected by each partitioned request |
 | `completed_training_fits.csv` | Schedule, selected epoch and optimizer steps for each of the 600 fits |
 | `auc_sensitivity.csv` | Attack AUROC from probabilities and from raw logits |
 | `config.json` | Model, training and run settings |
 | `movielens_split.json`, `douban_split.json` | Data sources, hashes, split cutoffs and counts |
 
-Recall, NDCG, overlap and AUROC are on a 0–1 scale. Requester utility is measured in the retained target domain, so it does not measure erasure directly. The attack is one score-based classifier, and chance AUROC does not guarantee privacy. Draws can share users.
+Recall, NDCG, overlap and AUROC are on a 0–1 scale. Selected users' utility is measured in the retained target domain, so it does not measure erasure directly. The attack is one score-based classifier, and chance AUROC does not guarantee privacy. Draws can share users.
 
 ## License
 

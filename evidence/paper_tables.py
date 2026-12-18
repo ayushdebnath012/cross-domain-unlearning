@@ -37,12 +37,11 @@ directions = [
     ("douban", "books", "movies"), ("douban", "movies", "books"),
 ]
 backbones = ["DGCDR", "DCD-XRec-reproduction"]
-# Unlearning methods appear in order of publication, oldest first, as in the figures.
-methods = [
-    "Original", "Retrain", "Independent retrain",
-    "RecEraser retrain", "RecEraser", "UltraRE retrain", "UltraRE",
-    "SCIF", "GSGCF-RU", "IFRU", "UnlearnRec", "Obliviate",
-]
+# Only a single Retrain row is shown. Ensemble rebuilds provide paired references.
+partitioned = ["RecEraser", "UltraRE"]
+approximate = ["SCIF", "GSGCF-RU", "IFRU", "UnlearnRec", "Obliviate"]
+eligible = partitioned + approximate
+methods = ["Original", "Retrain"] + eligible
 seeds = [17, 29, 43, 71, 103]
 cutoffs = [20, 50, 100]
 assert len(runs) == 1680
@@ -50,134 +49,141 @@ assert not runs.duplicated(["dataset","source","target","backbone","method","k",
 assert set(zip(runs.dataset, runs.source, runs.target)) == set(directions)
 assert sorted(runs.k.unique()) == cutoffs
 runs["cost"] = runs.seconds.fillna(runs.prep_seconds)
-
-
-def mean_sd(series, precision=3):
-    assert len(series) == 5 and series.notna().all()
-    sd = f"{series.std():.{precision}f}"
-    if precision >= 3:
-        sd = sd.lstrip("0")
-    return f"{series.mean():.{precision}f}" + r"$_{\pm " + sd + "}$"
+runs["abs_gap"] = (runs.auc - .5).abs()
+comparisons = pd.read_csv(HERE / "paired_comparisons.csv")
 
 
 def save_table(name, rows):
     (OUT / (name+".tex")).write_text("\n".join(rows+[r"\bottomrule"])+"\n")
 
 
-comparisons = pd.read_csv(HERE / 'paired_comparisons.csv')
+def loss(field, value):
+    if field == "auc":
+        return abs(value-.5)
+    if field == "delta":
+        return abs(value)
+    return value if field in ("cost", "abs_gap") else -value
+
+
+def pretty(x, field, compact):
+    if field in ("cost", "speedup"):
+        places = (0 if x >= 100 else 1 if x >= 10 else 2) if compact else 2
+    else:
+        places = 4 if field in ("fidelity", "delta", "abs_gap") else 3
+    if field == "cost" and x < 1:
+        places = 3
+    while x > 1e-12 and round(x, places) == 0:
+        places += 1
+    return f"{x:.{places}f}"
+
+
+def format_result(mean, sd, field, compact=False):
+    """Show efficiency as a mean and all other scores as mean ± sample SD."""
+    if field in ("cost", "speedup"):
+        return mean
+    spread = pretty(sd, field, compact)
+    if compact:
+        return r"\statcell{"+mean+"}{"+spread+"}"
+    return mean+r"\,$\pm$\,"+spread
+
+
+def column(data, field, k=100, *, compact=False, n=5):
+    """Use sample SD and select all numerical ties before formatting."""
+    df = data[data.k == k]
+    stats = {}
+    for method in methods:
+        g = df[df.method == method].sort_values(["source", "backbone", "seed"])
+        assert len(g) == n and (n != 5 or list(g.seed) == seeds)
+        if field == "speedup" and method == "Original":
+            continue
+        if field == "delta":
+            ref = method+" retrain" if method in partitioned else "Retrain"
+            h = df[df.method == ref].sort_values(["source", "backbone", "seed"])
+            assert list(g.seed) == list(h.seed)
+            values = g.auc.to_numpy() - h.auc.to_numpy()
+        else:
+            values = g[field].to_numpy()
+        assert pd.notna(values).all()
+        stats[method] = (values.mean(), values.std(ddof=1))
+    best = min(loss(field, stats[m][0]) for m in eligible)
+    cells = {"Original": "--"}
+    for method, (mean, sd) in stats.items():
+        win = method in eligible and abs(loss(field, mean)-best) < 1e-12
+        a = pretty(abs(mean),field,compact)
+        if mean < -1e-12:
+            a = r"$-$"+a
+        if win:
+            a = r"\textbf{"+a+"}"
+        cells[method] = format_result(a, sd, field, compact)
+    return cells
+
+
+def matrix(name, columns):
+    rows = []
+    for method in methods:
+        if method in ("RecEraser", "SCIF"):
+            rows.append(r"\midrule")
+        rows.append(" & ".join([method]+[col[method] for col in columns])+r" \\")
+    save_table(name, rows)
+
+
+utility = [(f,k) for f in ("requester_recall","requester_ndcg") for k in cutoffs]
+main_metrics = utility + [(f,100) for f in ("other_recall","fidelity","auc","cost","speedup")]
+details = utility + [(f,100) for f in ("other_recall","other_ndcg","fidelity","auc")]
 for dataset, source, target in directions:
     name = source + "_to_" + target
     subset = runs[(runs.dataset == dataset) & (runs.source == source) & (runs.target == target)]
     cohort = cohorts[(cohorts.dataset == dataset) & (cohorts.source == source) & (cohorts.target == target)]
-    assert sorted(cohort.seed) == seeds
-    assert len(subset) == 420
+    assert sorted(cohort.seed) == seeds and len(subset)==420
     assert set(subset.requester_n) == set(cohort.requesters)
-    rows, detail = [], [[], []]
-    for method in methods:
-        if method in ["SCIF", "RecEraser retrain", "UltraRE retrain"]:
-            for body in detail:
-                body.append(r"\midrule")
-        if method in ["RecEraser", "SCIF"]:
-            rows.append(r"\midrule")
-        label = method
-        if method == "Retrain":
-            label = r"\textbf{Retrain}"
-        cells = [label]
-        for i, backbone in enumerate(backbones):
-            group = subset[(subset.backbone==backbone) & (subset.method==method)]
-            by_k = {k: group[group.k==k].sort_values("seed") for k in cutoffs}
-            for sample in by_k.values():
-                assert sample.seed.tolist() == seeds
-            top = by_k[100]
-            assert top.cost.notna().all()
-            speedup = "--" if method in ["Original","Independent retrain"] else (
-                f"{top.speedup.median():.2f}" + r"$\times$")
-            # Requester Recall then NDCG at every cutoff, as grouped in the supplement.
-            cells.extend([f"{by_k[k][field].mean():.3f}"
-                          for field in ("requester_recall", "requester_ndcg") for k in cutoffs])
-            cells.extend([f"{top.other_recall.mean():.3f}", f"{top.fidelity.mean():.4f}",
-                          f"{top.auc.mean():.3f}", f"{top.cost.median():.2f}", speedup])
-            full = [label]
-            for field in ("requester_recall","requester_ndcg"):
-                full.extend(mean_sd(by_k[k][field]) for k in cutoffs)
-            full += [mean_sd(top.other_recall),mean_sd(top.other_ndcg),
-                     mean_sd(top.fidelity,4),mean_sd(top.auc)]
-            detail[i].append(" & ".join(full) + r" \\")
-        # Independent retrain and the retrained ensembles appear only in the supplement's per-backbone tables.
-        if method not in ["Independent retrain", "RecEraser retrain", "UltraRE retrain"]:
-            rows.append(" & ".join(cells) + r" \\")
-    save_table(name, rows)
-    for key, body in zip(["dgcdr","dcdxrec"],detail):
-        save_table(name+"_"+key, body)
-    print(name, "verified for",len(seeds),"seeds per backbone and cutoff")
+    primary, audit = [], []
+    for backbone, key in zip(backbones, ["dgcdr","dcdxrec"]):
+        data = subset[subset.backbone == backbone]
+        primary.extend(column(data, f, k, compact=True) for f,k in main_metrics)
+        matrix(name+"_"+key,[column(data,f,k) for f,k in details])
+        audit.extend(column(data,f) for f in ("cost","speedup","delta"))
+    matrix(name,primary)
+    matrix(name+"_audit",audit)
+    print(name, "verified for", len(seeds), "seeds per backbone and cutoff")
 
-    # Paired membership differences against the retrained model from the same family.
-    body = []
-    for method in ["RecEraser","UltraRE","SCIF","GSGCF-RU","IFRU","UnlearnRec","Obliviate"]:
-        if method == "SCIF":
-            body.append(r"\midrule")
-        row = [method]
-        for backbone in backbones:
-            group = subset[(subset.backbone==backbone) & (subset.method==method) & (subset.k==100)]
-            ref = method+" retrain" if method in ["RecEraser","UltraRE"] else "Retrain"
-            base = subset[(subset.backbone==backbone) & (subset.method==ref) & (subset.k==100)]
-            match = comparisons[(comparisons.source==source) & (comparisons.target==target) &
-                                (comparisons.backbone==backbone) & (comparisons.method==method) &
-                                (comparisons.k==100)]
-            assert len(match)==1
-            r = match.iloc[0]
-            assert r.reference==ref and abs(group.auc.mean()-base.auc.mean()-r.auc_minus_retrain)<1e-7
-            def delta(v):
-                return f"{v:+.4f}" if abs(v)>=0.00005 else "0.0000"
-            row += [f"{group.seconds.median():.2f}",f"{base.seconds.median():.2f}",
-                    f"{group.speedup.median():.2f}"+r"$\times$",
-                    "$"+delta(r.auc_minus_retrain)+r"\;["+delta(r.auc_minus_retrain_ci95_low)+
-                    ", "+delta(r.auc_minus_retrain_ci95_high)+"]$"]
-        body.append(" & ".join(row)+r" \\")
-    save_table(name+"_audit",body)
-
-# Supplement F pools all 40 trials for each method.
+# Pooled summary across the 40 setting/seed combinations per method.
 summary = runs[runs.k==100].copy()
-summary["abs_gap"] = (summary.auc-0.5).abs()
-rows = []
-for method in ["Original","Retrain","Independent retrain","RecEraser","UltraRE",
-               "SCIF","GSGCF-RU","IFRU","UnlearnRec","Obliviate"]:
-    group = summary[summary.method==method]
-    assert len(group)==40
-    if method in ("RecEraser","SCIF"):
-        rows.append(r"\midrule")
-    values = [method]
-    values.append(f"{runs[(runs.method==method)&(runs.k==20)].requester_ndcg.mean():.4f}")
-    fields = ["requester_recall","requester_ndcg","other_recall","other_ndcg","fidelity","auc","abs_gap"]
-    values += [f"{group[field].mean():.4f}" for field in fields]
-    values.append(f"{group.cost.median():.3f}")
-    values.append("--" if method in ("Original","Independent retrain") else
-                  f"{group.speedup.median():.2f}" + r"$\times$")
-    rows.append(" & ".join(values)+r" \\")
-save_table("overview",rows)
+overview = [("requester_ndcg",20)] + [(f,100) for f in (
+    "requester_recall","requester_ndcg","other_recall","other_ndcg","fidelity","auc",
+    "abs_gap","cost","speedup")]
+matrix("overview",[column(runs,f,k,n=40) for f,k in overview])
 
-# Ranges across direction/backbone settings for the unscaled radar quantities.
-profile_rows = []
-for m in ["SCIF","GSGCF-RU","IFRU","UnlearnRec","Obliviate","RecEraser","UltraRE"]:
-    ref = m+" retrain" if m in ("RecEraser","UltraRE") else "Retrain"
-    metrics = []
-    for _, part in summary.groupby(["backbone", "source"]):
+# Profiles report variability across the eight direction/backbone settings.
+profiles = []
+for m in approximate + partitioned:
+    ref = m+" retrain" if m in partitioned else "Retrain"
+    for (b, source), part in summary.groupby(["backbone", "source"]):
         g,h = part[part.method==m],part[part.method==ref]
         assert len(g)==len(h)==5
-        metrics.append((g.requester_recall.mean()/h.requester_recall.mean(),
-                        g.requester_ndcg.mean()/h.requester_ndcg.mean(),
-                        g.fidelity.mean(),g.speedup.median(),
-                        abs(g.auc.mean()-h.auc.mean())))
-    assert len(metrics)==8
-    if m=="RecEraser":
-        profile_rows.append(r"\midrule")
-    row=[m]
-    for vals,decimals in zip(zip(*metrics),[3,3,4,2,4]):
-        row.append(f"{min(vals):,.{decimals}f}--{max(vals):,.{decimals}f}")
-    profile_rows.append(" & ".join(row)+r" \\")
-save_table("profiles",profile_rows)
+        profiles.append(dict(method=m, backbone=b, source=source,
+            recall=g.requester_recall.mean()/h.requester_recall.mean(),
+            ndcg=g.requester_ndcg.mean()/h.requester_ndcg.mean(),
+            fidelity=g.fidelity.mean(), speedup=g.speedup.mean(),
+            abs_gap=abs(g.auc.mean()-h.auc.mean())))
+profiles = pd.DataFrame(profiles)
+summary_rows = []
+fields = ["recall", "ndcg", "fidelity", "speedup", "abs_gap"]
+means = profiles.groupby("method")[fields].mean()
+for m in approximate + partitioned:
+    if m == "RecEraser":
+        summary_rows.append(r"\midrule")
+    row = [m]
+    for f in fields:
+        a = means.at[m, f]
+        b = profiles.loc[profiles.method == m, f].std(ddof=1)
+        val = pretty(a, f, False)
+        if abs(loss(f,a)-min(loss(f,x) for x in means[f])) < 1e-12:
+            val = r"\textbf{"+val+"}"
+        row.append(format_result(val, b, f))
+    summary_rows.append(" & ".join(row)+r" \\")
+save_table("profiles",summary_rows)
 
-# Supplement H. Pair on the same requester seed before aggregating across draws.
+# Supplement H. Pair on the same user selection seed before aggregating across runs.
 joint_methods = ["SCIF", "GSGCF-RU", "IFRU", "UnlearnRec", "Obliviate"]
 def matched_runs(source, backbone, method, k=100):
     df = runs[(runs.source==source) & (runs.backbone==backbone)
@@ -186,19 +192,17 @@ def matched_runs(source, backbone, method, k=100):
     return df
 
 counts = {"requester_recall": 0, "requester_ndcg": 0}
-wins = 0
+
 for _, source, target in directions:
     for b in backbones:
         original=matched_runs(source,b,"Original")
-        independent=matched_runs(source,b,"Independent retrain")
         ref=matched_runs(source,b,"Retrain")
-        wins += int((original.fidelity > independent.fidelity).sum())
         for method in joint_methods:
             model=matched_runs(source,b,method)
             for col in counts:
                 a=model[col].mean()
                 counts[col] += int(abs(a-original[col].mean()) < abs(a-ref[col].mean()))
-assert wins==25 and list(counts.values())==[32,28]
+assert list(counts.values())==[32,28]
 
 rows=[]
 for k in cutoffs:
@@ -214,13 +218,13 @@ for k in cutoffs:
 save_table("cutoff_differences",rows)
 
 rows=[]
-for seed in seeds:
-    row=[str(seed)]
+for run, seed in enumerate(seeds, 1):
+    row=[str(run)]
     for b in backbones:
         for method in ["SCIF","Retrain"]:
             row.append(f"{matched_runs('comedy',b,method).at[seed,'seconds']:.3f}")
         row.append(f"{matched_runs('comedy',b,'SCIF').at[seed,'speedup']:,.1f}"+r"$\times$")
-    for method in ["UltraRE","UltraRE retrain","Retrain"]:
+    for method in ["UltraRE","Retrain"]:
         row.append(f"{matched_runs('movies',backbones[0],method).at[seed,'requester_recall']:.4f}")
     rows.append(" & ".join(row)+r" \\")
 save_table("paired_examples",rows)

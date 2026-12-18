@@ -43,7 +43,7 @@ groups={}
 for b,backbone in enumerate(NET):
     for j,(source,target) in enumerate(DIRECTIONS):
         part=data[(data.source==source)&(data.target==target)&(data.k==100)&(data.backbone==backbone)]
-        for m in ORDER+["RecEraser retrain","UltraRE retrain","Independent retrain"]:
+        for m in ORDER+["RecEraser retrain","UltraRE retrain"]:
             r=part[part.method==m].sort_values("seed")
             assert r.seed.tolist()==[17,29,43,71,103]
             groups[b,j,m]=r
@@ -153,7 +153,7 @@ def membership():
     for i,y in enumerate(ys):
         if i in [1,3,5,8]:
             box(0,y-7.8,510,15.6,"#E3EEF7" if i==1 else "#F5F8FA",1)
-        text(3,y,ORDER[i],8.6,INK,i==1)
+        text(3,y,ORDER[i],8.6,INK,False)
     for y in [70,106]:
         line([(0,y),(510,y)],LINE,.6)
     for j,name in enumerate(NAMES):
@@ -178,10 +178,10 @@ save("mia")
 
 def agreement():
     canvas(510,165)
-    methods=["Original","Independent retrain"]+METHODS
-    labels=["Original","2nd run"]+METHODS
+    methods=["Original"]+METHODS
+    labels=["Original"]+METHODS
     x0=138
-    pitch=41.2
+    pitch=46.3
     cmap=mpl.colors.LinearSegmentedColormap.from_list('overlap',["#F5F8FB","#DDECEF","#98D6CE","#257F80","#0E4159"])
     def tint(v):return cmap((v-.4)/.6)
     text(1,6,"Shared items in the top 100",9.4,INK,True)
@@ -189,7 +189,7 @@ def agreement():
         c=tint(.4+i*.1)
         box(274+i*33.5,0,33.1,12,c)
         text(290.5+i*33.5,6,f"{40+10*i}%",7.45,WHITE if i>=4 else INK,True,"center")
-    for x,w,t in [(x0,2,"Reference models"),(x0+2*pitch,5,"Joint updates"),(x0+7*pitch,2,"Ensembles")]:
+    for x,w,t in [(x0,1,"Baseline"),(x0+pitch,5,"Approximate unlearning"),(x0+6*pitch,2,"Ensembles")]:
         text(x+w*pitch/2,22,t,8.2,MUTED,True,"center")
         line([(x+1,28),(x+w*pitch-1,28)],"#9CB3C2",.7)
     for i,n in enumerate(labels):
@@ -258,7 +258,7 @@ def timing():
     ys=[53,71,91,109,129,147,165,183,201]
     for i,m in enumerate(ORDER):
         if i in (1,3,5,8):box(0,ys[i]-8.5,242,17,LIGHT)
-        text(1,ys[i],m,8,INK,i==1)
+        text(1,ys[i],m,8,INK,False)
     for y in [81,119]:
         line([(0,y),(241,y)],LINE,.6)
     for b,n in enumerate(LABEL):
@@ -275,7 +275,7 @@ def timing():
                 assert .06<t.min()<=t.max()<510
                 y=ys[i]+(j-1.5)*4.15
                 line([(X(t.min()),y),(X(t.max()),y)],c,1)
-                marker(X(t.median()),y,c,j,2.1)
+                marker(X(t.mean()),y,c,j,2.1)
     text(146,229,"Seconds (log scale)",8.2,INK,True,"center")
 timing()
 save("time")
@@ -308,14 +308,14 @@ def profiles():
                 g,h=groups[b,j,m],groups[b,j,reference(m)]
                 vals=[min(g.requester_recall.mean()/h.requester_recall.mean(),1.1),
                       min(g.requester_ndcg.mean()/h.requester_ndcg.mean(),1.1),
-                      g.fidelity.mean(),np.clip(np.log10(g.speedup.median())/3,0,1),
+                      g.fidelity.mean(),np.clip(np.log10(g.speedup.mean())/3,0,1),
                       np.clip(1-2*abs(g.auc.mean()-h.auc.mean()),0,1)]
                 pts=ring(vals)
                 line(pts+pts[:1],col,1.1,None if j%2==0 else (0,(2,1.4)))
                 for a,c in pts: marker(a,c,col,j,1.5)
     line([(0,217),(510,217)],LINE)
     text(2,229,"R   Recall ratio        N   NDCG ratio        O   List overlap        S   Speedup        F   Audit agreement",8.9,INK,True)
-    text(2,244,"R and N compare top-100 utility with full retraining (cap 1.1). S = log10(median speedup) / 3.",8.6,MUTED)
+    text(2,244,"R and N compare top-100 utility with full retraining (cap 1.1). S = log10(mean speedup) / 3.",8.6,MUTED)
     text(2,257,"F = 1 − 2 × |mean AUROC difference|. S and F are clipped to [0, 1]. The dotted line shows full retraining.",8.6,MUTED)
 profiles()
 save("spider")
@@ -383,18 +383,18 @@ def forget_request():
     text(166,100,"movie ratings",8.1,TEAL,True,"center")
     line([(0,116),(332,116)],LINE,.9)
     avatar(12,131,True)
-    text(25,131,"Requester",8.35,INK,True)
-    line([(79,131),(101,131)],orange,1.7,(0,(2.3,1.65)))
-    cross(90,131)
-    text(106,131,"Forget",8.35,orange,True)
-    line([(149,131),(169,131)],TEAL,1.85)
-    text(175,131,"Retain",8.35,TEAL,True)
+    text(25,131,"Selected user",8.35,INK,True)
+    line([(89,131),(111,131)],orange,1.7,(0,(2.3,1.65)))
+    cross(100,131)
+    text(116,131,"Forget",8.35,orange,True)
+    line([(155,131),(175,131)],TEAL,1.85)
+    text(181,131,"Retain",8.35,TEAL,True)
     line([(216,131),(236,131)],dim,1.05)
     text(242,131,"Other users’ ratings",8.35,INK)
     line([(338,23),(338,143)],LINE,.85)
     for i,(heading,sub,c) in enumerate([
         ("Update both models","DGCDR and DCD-XRec",BLUE),
-        ("Compare with retraining","5 joint and 2 partitioned methods",PURPLE),
+        ("Compare with retraining","5 approximate and 2 partitioned",PURPLE),
         ("Rank unseen movies","Recall, NDCG and list overlap",TEAL),
         ("Audit source membership","Attack AUROC on movie scores",INK)]):
         y=34.7+30.1*i
@@ -478,7 +478,7 @@ def benchmark():
         for a in [-1,1]:
             poly([(45.5,y+a*1.9),(46.4,y+a*2.8),(50.6,y-a*1.9),(49.7,y-a*2.8)],RUST)
     text(26,92,"Delete",7.6,RUST,True,"center")
-    text(76,95,"Requester",7.6,RUST,True,"center")
+    text(76,95,"Selected user",7.6,RUST,True,"center")
     text(130,92,"Keep",7.6,TEAL,True,"center")
     line([(7,102),(145,102)],LINE)
     for i,(a,b) in enumerate([("Comedy","Drama"),("Books","Movies")]):
@@ -488,11 +488,11 @@ def benchmark():
         line([(65,y+1.7),(87,y+1.7)],BLUE,.95)
         poly([(68.5,y-.5),(65,y+1.7),(68.5,y+4)],BLUE)
         text(97,y,b,8.35,INK,True)
-    text(76,136,"5% of eligible users per draw",7.65,MUTED,False,"center")
-    # Center column: three distinct procedures, each with the same requester cohort.
+    text(76,136,"5% of eligible users per run",7.65,MUTED,False,"center")
+    # Center column: three distinct procedures, each with the same selected users.
     text(257,30,"DGCDR   /   DCD-XRec",8.6,INK,True,"center")
     line([(173,39),(341,39)],LINE)
-    for y,c,head,sub in [(56,BLUE,"Joint update","Edit embeddings  ·  5 methods"),
+    for y,c,head,sub in [(56,BLUE,"Approximate unlearning","Edit embeddings  ·  5 methods"),
                          (90,PURPLE,"Partitioned update","Retrain shards  ·  2 methods"),
                          (124,TEAL,"Retraining reference","Fit on the retained data")]:
         text(232,y-5,head,8.85,c,True)
@@ -542,29 +542,30 @@ def benchmark():
 benchmark()
 
 def stability():
-    """Change in top-100 overlap with the same retrained reference, on the 0-1 scale."""
+    """Change in top-100 overlap with the same retrained reference, in items per 100."""
     canvas(240,99)
-    scale=620
+    scale=19
     text(1,6,"Deleted → retained",7.45,INK,True)
     for b,n in enumerate(LABEL):
         left=73+b*86
-        x0=left+23
+        x0=left+10
         text(left+38,6,n,8.3,INK,True,"center")
-        for val in (0,0.03,0.06):
+        for val in (0,1,2):
             x=x0+val*scale
             line([(x,15),(x,80)],MUTED if val==0 else LINE,.8 if val==0 else .45)
-            text(x,87,"0" if val==0 else f"{val:.2f}",7.0,MUTED,False,"center")
+            text(x,87,"0" if val==0 else str(val),7.0,MUTED,False,"center")
         for j,(s,t) in enumerate(DIRECTIONS):
             y=22+16.6*j
             if b==0: text(1,y,NAMES[j],7.85,INK)
-            value=groups[b,j,"Original"].fidelity.mean()-groups[b,j,"Independent retrain"].fidelity.mean()
+            updated = np.mean([groups[b,j,m].fidelity.mean() for m in METHODS[:5]])
+            value = 100*(updated-groups[b,j,"Original"].fidelity.mean())
             x=x0+value*scale
             c=TEAL if value>0 else RUST
             box(min(x,x0),y-3.35,abs(x-x0),6.7,c)
-            text(x+2.2 if value>0 else x-2.2,y,f"{value:+.3f}".replace("-","−"),7.0,c,True,"left" if value>0 else "right")
+            text(x+2.2 if value>0 else x-2.2,y,f"{value:+.2f}".replace("-","−"),7.0,c,True,"left" if value>0 else "right")
     line([(0,13),(239,13)],LINE,.65)
     line([(0,47),(239,47)],LINE,.55)
-    text(157,96,"Overlap difference",7.4,MUTED,True,"center")
+    text(157,96,"Change in shared items per 100",7.4,MUTED,True,"center")
     save("stability")
 stability()
 
@@ -634,10 +635,10 @@ def design_sheet():
         art=clean(stem)
         art.set("transform",f"scale({scale})")
         block.append(art)
-    title(root,570,665,"Cells show mean percentages across five draws. Each ensemble uses its retrained counterpart.",11,MUTED,False)
-    title(root,570,682,"The second run uses the same retained data and a new training seed.",11,MUTED,False)
+    title(root,570,665,"Cells show mean percentages across five runs. Each ensemble uses its retrained counterpart.",11,MUTED,False)
+    title(root,570,682,"Original gives the overlap before any unlearning update.",11,MUTED,False)
     title(root,32,1227,"Each point compares an update with full retraining. Open symbols denote ensembles.",10.6,MUTED,False)
-    title(root,570,1227,"Markers show medians. Lines span the fastest and slowest of five draws.",10.6,MUTED,False)
+    title(root,570,1227,"Markers show means. Lines span the fastest and slowest of five runs.",10.6,MUTED,False)
     (EDIT/"WWW-Figures.svg").write_text(ET.tostring(root,encoding="unicode"))
 design_sheet()
 
@@ -655,17 +656,17 @@ def benchmark_sheet():
     label(45,79,"A Benchmark for Cross-Domain Recommendation Unlearning",31,INK,"bold")
     label(46,119,"01    Benchmark protocol",20,INK,"bold")
     mount("01 Benchmark protocol","benchmark","translate(46 138) scale(2)")
-    label(46,456,"Each draw uses the same requesters across methods and backbones. Only their source ratings are deleted.",16,MUTED)
+    label(46,456,"Each run uses the same selected users across methods and backbones. Only their source ratings are deleted.",16,MUTED)
     ET.SubElement(root,"path",{"d":"M46 480H1066","stroke":LINE,"stroke-width":"1.5"})
     label(46,517,"02    Does a closer match to retraining imply more forgetting?",20,INK,"bold")
-    mount("02 Comparison with independent retraining","stability","translate(46 543) scale(2)")
-    label(583,562,"The original model is closer in six of eight settings.",18,TEAL,"bold")
-    label(583,597,"For each setting, measure the fraction of top-100 items",16)
-    label(583,619,"shared with the retrained model. Subtract the second",16)
-    label(583,641,"run’s overlap from the original model’s overlap.",16)
-    label(583,685,"Both retraining runs exclude the same ratings and differ in",16)
-    label(583,707,"initialization. Their disagreement shows why a single",16)
-    label(583,729,"retrained list is an uncertain reference.",16)
+    mount("02 Change in list agreement","stability","translate(46 543) scale(2)")
+    label(583,562,"How much does an update change the overlap?",18,TEAL,"bold")
+    label(583,597,"We count how many top-100 items match Retrain",16)
+    label(583,619,"before and after each update. Bars average the change",16)
+    label(583,641,"over five approximate methods and five runs.",16)
+    label(583,685,"On DCD-XRec, updates add 1.11 to 2.20 shared items.",16)
+    label(583,707,"On DGCDR, they add fewer than 0.07 items on average",16)
+    label(583,729,"in every direction.",16)
     (EDIT/"WWW-Benchmark.svg").write_text(ET.tostring(root,encoding="unicode"))
     plate=next(child for child in root if child.get("id")=="01 Benchmark protocol")
     plate.set("id","01 Forget request")
@@ -674,8 +675,8 @@ def benchmark_sheet():
     for child in root:
         if child.text=="01    Benchmark protocol":
             child.text="01    A forget request on the Douban user–item graph"
-        if child.text and child.text.startswith("Each draw uses"):
-            child.text="We sample 5% of eligible users. Each requester deletes all book ratings from training and keeps every movie rating."
+        if child.text and child.text.startswith("Each run uses"):
+            child.text="We sample 5% of eligible users. Each selected user deletes all book ratings from training and keeps every movie rating."
     (EDIT/"WWW-Forget-Request.svg").write_text(ET.tostring(root,encoding="unicode"))
 benchmark_sheet()
 

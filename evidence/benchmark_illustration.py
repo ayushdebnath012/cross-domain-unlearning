@@ -200,9 +200,9 @@ def render(out,compact=False):
     f.line([(11,guide[1]),(27,guide[1])],FIRE,1.4,(0,(1.9,1.6)))
     f.cross(19,guide[1],2.4 if compact else 3.3)
     f.line([(11,guide[2]),(27,guide[2])],TEAL,1.85)
-    for yy,msg,col in zip(guide,["Requester","Delete book ratings","Keep movie ratings"],[INK,FIRE,TEAL]):
+    for yy,msg,col in zip(guide,["Selected user","Delete book ratings","Keep movie ratings"],[INK,FIRE,TEAL]):
         f.txt(33,yy,msg,size,True,col,"left")
-    # Two views of the same user-item graph. Only the requester's source
+    # Two views of the same user-item graph. Only the selected user's source
     # edges are omitted from the retained training set.
     for after in (False,True):
         f.group="03 Retained graph" if after else "02 Original graph"
@@ -258,12 +258,12 @@ def render(out,compact=False):
         f.model(142,y+dy,r*.65,True)
         f.arrow(146+r*.75,y+dy,210-r*1.15,y+dy*.22,BLUE,1.3 if compact else 2.1)
     f.model(214,y,r,True)
-    f.group="07 Joint model unlearning"
+    f.group="07 Approximate unlearning"
     if compact:
-        f.txt(382,86,"Joint model unlearning",10.45)
+        f.txt(382,86,"Approximate unlearning",10.45)
         f.txt(382,122.2,"Update embeddings with fixed encoders",8.6,False)
     else:
-        f.txt(382,148,"Joint model unlearning",13.1)
+        f.txt(382,148,"Approximate unlearning",13.1)
         f.txt(382,164,"SCIF  ·  IFRU  ·  GSGCF-RU  ·  UnlearnRec  ·  Obliviate",9.85,False)
     f.db(282,y,r)
     f.arrow(286+r,y,343-r*1.28,y,NAVY,1.35 if compact else 1.9)
